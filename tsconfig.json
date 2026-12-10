@@ -9,6 +9,7 @@
     "types": [
       "vitest/globals",
       "vite/client",
+      "vite-plugin-pwa/react",
       "@testing-library/jest-dom"
     ],
     "jsx": "react-jsx",

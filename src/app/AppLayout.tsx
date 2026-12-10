@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import { BottomNav } from '../components/ui/BottomNav';
+import { PwaPrompt } from '../features/pwa/PwaPrompt';
 import styles from './AppLayout.module.css';
 
 export function AppLayout() {
@@ -9,6 +10,7 @@ export function AppLayout() {
         <Outlet />
       </main>
       <BottomNav />
+      <PwaPrompt />
     </div>
   );
 }

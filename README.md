@@ -11,7 +11,7 @@
 - ✅ 記錄頁：選天氣、留一句話、預告小島會長出什麼，存檔後回首頁
 - ✅ 回顧月曆：切換月份、天氣統計、點日期看當天留言
 - ✅ 呼吸角落：吸 4 秒、吐 6 秒，一分鐘練習，支援減少動態效果
-- ⬜ PWA（安裝到手機、離線使用）
+- ✅ PWA：可安裝到手機主畫面、離線使用，有新版本時溫和地詢問要不要更新
 
 ## 檔案說明
 
@@ -35,6 +35,8 @@
 | `src/features/breathing/breathing.ts` | 純函式：經過時間 → 吸氣/吐氣、剩幾秒、圓圈大小 |
 | `src/features/breathing/useBreathing.ts` | rAF 計時 hook（可注入時鐘，好測試）、`usePrefersReducedMotion` |
 | `src/pages/BreathePage.tsx` | 呼吸角落頁 |
+| `src/features/pwa/` | `PwaPrompt` 註冊 service worker，`UpdateToast` 顯示更新／可離線提示 |
+| `public/*.png` | App 圖示（一般、maskable、Apple） |
 | `src/db/seedDemo.ts` | 開發用示範資料（只在 `npm run dev` 出現按鈕） |
 
 ## 指令
@@ -63,5 +65,6 @@ npm run typecheck
 7. **記錄頁的無障礙**：天氣選項用 WAI-ARIA radiogroup，Tab 進入、方向鍵切換；預告文字用 `aria-live` 讀出。
 8. **回顧月曆的鍵盤操作**：只有選中的日期能 Tab 進入，左右移一天、上下移一週，不會移到未來。
 9. **呼吸計時不會漂移**：每一幀都用「現在 − 開始時間」重算，切到背景再回來會直接跳到正確階段；減少動態效果時圓圈不縮放，只換文字。
-10. **溫柔的錯誤訊息**：存檔失敗只說「再試一次就好」，不責怪使用者。
-11. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。
+10. **PWA 用 prompt 模式**：有新版本時先問「要更新嗎？」，不會在使用者寫到一半時自動重新整理；Google Fonts 也會快取，離線時字體一樣。
+11. **溫柔的錯誤訊息**：存檔失敗只說「再試一次就好」，不責怪使用者。
+12. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。
