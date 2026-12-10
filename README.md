@@ -1,5 +1,7 @@
 # 心情小島 Mood Island
 
+🌏 線上試玩：https://leeyouyi.github.io/mood-island/
+
 每天記下心裡的天氣，小島就會長出花草、蘑菇和貝殼。
 
 ## 目前進度
@@ -44,6 +46,11 @@ npm run build     # 輸出到 dist/，可直接放 GitHub Pages
 npm test          # 執行單元測試（Vitest + fake-indexeddb）
 npm run typecheck
 ```
+
+## 部署
+
+推到 `main` 會自動跑測試、建置，再部署到 GitHub Pages（`.github/workflows/deploy.yml`）。
+資料只存在瀏覽器的 IndexedDB，不會上傳到任何地方。
 
 ## 設計決策
 
