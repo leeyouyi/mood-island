@@ -6,7 +6,8 @@
 
 - ✅ 資料層與小島推算邏輯
 - ✅ 首頁「我的小島」：SVG 小島、今日卡片、底部選單、路由
-- ⬜ 記錄頁、回顧月曆、呼吸角落、PWA
+- ✅ 記錄頁：選天氣、留一句話、預告小島會長出什麼，存檔後回首頁
+- ⬜ 回顧月曆、呼吸角落、PWA
 
 ## 檔案說明
 
@@ -22,6 +23,9 @@
 | `src/features/mood/hooks.ts` | `useAllEntries`、`useTodayEntry`（Dexie `useLiveQuery`，資料一變就自動更新） |
 | `src/features/island/IslandScene.tsx` | 純展示的 SVG 小島，只吃 `items` |
 | `src/pages/IslandPage.tsx` | 首頁：組合 hooks 和展示元件 |
+| `src/pages/record/RecordForm.tsx` | 純表單：天氣單選（radiogroup，支援方向鍵）、留言、字數提示 |
+| `src/pages/RecordPage.tsx` | 記錄頁：接 `useTodayEntry` 和 `moodRepo`，記過就帶入「改一下」 |
+| `src/features/mood/MoodIcon.tsx` | 四種天氣的 SVG 圖示 |
 | `src/db/seedDemo.ts` | 開發用示範資料（只在 `npm run dev` 出現按鈕） |
 
 ## 指令
@@ -42,4 +46,6 @@ npm run typecheck
 4. **Repository 模式**：`createMoodRepo(db, now)` 注入資料庫和時鐘，好測試，之後換成後端 API 也不用改元件。
 5. **展示元件和資料分開**：`IslandScene` 不碰資料庫，`IslandPage` 負責接 hooks，測試時直接餵假資料。
 6. **HashRouter**：GitHub Pages 沒有後端可以把每個路徑導回 index.html。
-7. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。
+7. **記錄頁的無障礙**：天氣選項用 WAI-ARIA radiogroup，Tab 進入、方向鍵切換；預告文字用 `aria-live` 讀出。
+8. **溫柔的錯誤訊息**：存檔失敗只說「再試一次就好」，不責怪使用者。
+9. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。

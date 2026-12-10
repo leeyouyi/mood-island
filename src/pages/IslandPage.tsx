@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useIsland } from '../features/island/useIsland';
 import { IslandScene } from '../features/island/IslandScene';
 import { useTodayEntry } from '../features/mood/hooks';
@@ -12,6 +13,8 @@ export function IslandPage() {
   const items = useIsland();
   const today = useTodayEntry();
   const [seeding, setSeeding] = useState(false);
+  // 從記錄頁存檔回來時，溫柔地告訴使用者小島有變化
+  const justSaved = (useLocation().state as { justSaved?: boolean } | null)?.justSaved === true;
 
   const loadDemo = async () => {
     setSeeding(true);
@@ -25,6 +28,12 @@ export function IslandPage() {
   return (
     <div className={styles.page}>
       <GreetingHeader />
+
+      {justSaved && (
+        <p role="status" className={styles.saved}>
+          收到了，小島長出了新東西。
+        </p>
+      )}
 
       <div className={styles.islandWrap}>
         <IslandScene items={items ?? []} />
