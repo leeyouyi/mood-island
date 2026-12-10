@@ -13,3 +13,8 @@ export function useTodayEntry(): MoodEntry | null | undefined {
   const today = toLocalDateKey();
   return useLiveQuery(async () => (await moodRepo.get(today)) ?? null, [today]);
 }
+
+/** 某個月的紀錄（'YYYY-MM'）；undefined 代表讀取中 */
+export function useMonthEntries(ym: string): MoodEntry[] | undefined {
+  return useLiveQuery(() => moodRepo.getByMonth(ym), [ym]);
+}

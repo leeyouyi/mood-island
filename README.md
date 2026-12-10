@@ -7,7 +7,8 @@
 - ✅ 資料層與小島推算邏輯
 - ✅ 首頁「我的小島」：SVG 小島、今日卡片、底部選單、路由
 - ✅ 記錄頁：選天氣、留一句話、預告小島會長出什麼，存檔後回首頁
-- ⬜ 回顧月曆、呼吸角落、PWA
+- ✅ 回顧月曆：切換月份、天氣統計、點日期看當天留言
+- ⬜ 呼吸角落、PWA
 
 ## 檔案說明
 
@@ -26,6 +27,8 @@
 | `src/pages/record/RecordForm.tsx` | 純表單：天氣單選（radiogroup，支援方向鍵）、留言、字數提示 |
 | `src/pages/RecordPage.tsx` | 記錄頁：接 `useTodayEntry` 和 `moodRepo`，記過就帶入「改一下」 |
 | `src/features/mood/MoodIcon.tsx` | 四種天氣的 SVG 圖示 |
+| `src/features/calendar/calendar.ts` | 純函式：月曆格子、切換月份、天氣統計 |
+| `src/pages/ReviewPage.tsx` | 回顧頁：`MoodCalendar`、`MoodSummary`、`DayDetailCard` |
 | `src/db/seedDemo.ts` | 開發用示範資料（只在 `npm run dev` 出現按鈕） |
 
 ## 指令
@@ -47,5 +50,6 @@ npm run typecheck
 5. **展示元件和資料分開**：`IslandScene` 不碰資料庫，`IslandPage` 負責接 hooks，測試時直接餵假資料。
 6. **HashRouter**：GitHub Pages 沒有後端可以把每個路徑導回 index.html。
 7. **記錄頁的無障礙**：天氣選項用 WAI-ARIA radiogroup，Tab 進入、方向鍵切換；預告文字用 `aria-live` 讀出。
-8. **溫柔的錯誤訊息**：存檔失敗只說「再試一次就好」，不責怪使用者。
-9. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。
+8. **回顧月曆的鍵盤操作**：只有選中的日期能 Tab 進入，左右移一天、上下移一週，不會移到未來。
+9. **溫柔的錯誤訊息**：存檔失敗只說「再試一次就好」，不責怪使用者。
+10. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。
