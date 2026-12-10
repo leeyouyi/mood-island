@@ -1,0 +1,45 @@
+# 心情小島 Mood Island
+
+每天記下心裡的天氣，小島就會長出花草、蘑菇和貝殼。
+
+## 目前進度
+
+- ✅ 資料層與小島推算邏輯
+- ✅ 首頁「我的小島」：SVG 小島、今日卡片、底部選單、路由
+- ⬜ 記錄頁、回顧月曆、呼吸角落、PWA
+
+## 檔案說明
+
+| 檔案 | 說明 |
+| --- | --- |
+| `src/features/mood/types.ts` | `MoodEntry` 型別、四種心情的顯示設定 `MOOD_META` |
+| `src/features/island/rules.ts` | 心情 → 長出的東西、各自出現的區域 |
+| `src/features/island/buildIsland.ts` | 純函式：從紀錄推算小島 |
+| `src/lib/seededRandom.ts` | 用日期當 seed 的亂數，小島每次打開都長一樣 |
+| `src/lib/date.ts` | 本地日期 key、月份範圍 |
+| `src/db/index.ts` | Dexie（IndexedDB）schema |
+| `src/db/moodRepo.ts` | Repository：元件只透過它存取資料 |
+| `src/features/mood/hooks.ts` | `useAllEntries`、`useTodayEntry`（Dexie `useLiveQuery`，資料一變就自動更新） |
+| `src/features/island/IslandScene.tsx` | 純展示的 SVG 小島，只吃 `items` |
+| `src/pages/IslandPage.tsx` | 首頁：組合 hooks 和展示元件 |
+| `src/db/seedDemo.ts` | 開發用示範資料（只在 `npm run dev` 出現按鈕） |
+
+## 指令
+
+```bash
+npm install
+npm run dev       # http://localhost:5173，首頁有「載入示範資料」按鈕
+npm run build     # 輸出到 dist/，可直接放 GitHub Pages
+npm test          # 執行單元測試（Vitest + fake-indexeddb）
+npm run typecheck
+```
+
+## 設計決策
+
+1. **只存原始紀錄，小島用推算的**：調整長法時，舊資料直接套用新規則。
+2. **一天一筆，日期當 id**：重記直接覆蓋，保留 `createdAt`。
+3. **日期一律用本地時間**：避免 `toISOString()` 在台灣早上 8 點前算成前一天。
+4. **Repository 模式**：`createMoodRepo(db, now)` 注入資料庫和時鐘，好測試，之後換成後端 API 也不用改元件。
+5. **展示元件和資料分開**：`IslandScene` 不碰資料庫，`IslandPage` 負責接 hooks，測試時直接餵假資料。
+6. **HashRouter**：GitHub Pages 沒有後端可以把每個路徑導回 index.html。
+7. **無障礙**：SVG 有 `role="img"` 和動態描述（例如「向日葵 8、草地 9」），雲朵動畫遵守 `prefers-reduced-motion`。

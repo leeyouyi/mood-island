@@ -1,0 +1,73 @@
+:root {
+  /* 顏色 */
+  --color-sand: #f4efe6;
+  --color-sand-deep: #eae3d6;
+  --color-line: #e6ded0;
+  --color-surface: #ffffff;
+  --color-text: #2b2a27;
+  --color-text-muted: #6b675f;
+  --color-accent: #2f6f6a;
+  --color-accent-hover: #1f4f4b;
+  --color-sea: #cfe6e3;
+
+  /* 字級 */
+  --font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 26px;
+
+  /* 間距與圓角 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --nav-height: 76px;
+  --app-max-width: 480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-sand);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
